@@ -1,15 +1,17 @@
 <?php
 /**
- * Plugin Name: Carmo Video Compressor
- * Description: Compress videos on the server with a fixed ffmpeg (libx264/CRF 28) pipeline, via a drag-and-drop admin tool under Tools.
- * Requires at least: 6.2
- * Requires PHP: 7.4
- * Author: carmopereira
- * Author URI: https://github.com/carmopereira
- * License: GPL-2.0-or-later
- * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Plugin Name:       Carmo Video Compressor
+ * Plugin URI:        https://github.com/carmopereira/carmo-video-compressor
+ * Description:       Compress videos on the server with a fixed ffmpeg (libx264/CRF 28) pipeline, via a drag-and-drop admin tool under Tools.
  * Version:           1.0.10
- * Text Domain: carmo-video-compressor
+ * Requires at least: 6.2
+ * Requires PHP:      7.4
+ * Author:            João Carmo Pereira
+ * Author URI:        https://profiles.wordpress.org/carmopereira/
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       carmo-video-compressor
+ * Domain Path:       /languages
  */
 
 declare(strict_types=1);
