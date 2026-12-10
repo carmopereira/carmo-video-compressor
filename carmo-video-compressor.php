@@ -3,7 +3,7 @@
  * Plugin Name:       Carmo Video Compressor
  * Plugin URI:        https://github.com/carmopereira/carmo-video-compressor
  * Description:       Compress videos on the server with a fixed ffmpeg (libx264/CRF 28) pipeline, via a drag-and-drop admin tool under Tools.
- * Version:           1.0.10
+ * Version:           1.0.11
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            João Carmo Pereira

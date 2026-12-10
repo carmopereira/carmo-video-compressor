@@ -5,7 +5,7 @@ Tags: video, compression, ffmpeg, media, upload
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,13 @@ No, the plugin processes one job at a time by design.
 This is a limit enforced by the web server itself (not by WordPress or this plugin), so it has to be raised at the server level. On OpenLiteSpeed, raise "Max Request Body Size" at both the server and virtual host level, and raise `upload_max_filesize`/`post_max_size` in the `lsphp` `php.ini`. See README.md for step-by-step instructions.
 
 == Changelog ==
+
+= 1.0.11 =
+* Tested up to WordPress 7.2.
+* Complete the plugin headers (Plugin URI, Domain Path, author profile) and add a languages folder.
+* Pass Plugin Check with no errors or warnings: document the intentional streamed file operations and direct queries on the plugin's own table.
+* Prepare the DROP TABLE query on uninstall.
+* Log failed uploads to the PHP error log only when WP_DEBUG is on.
 
 = 1.0.10 =
 * Fix a fatal error on every admin page for users without the manage_options capability (editors, authors, subscribers).
