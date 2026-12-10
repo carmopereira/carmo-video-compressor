@@ -6,6 +6,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// The plugin keeps its jobs in its own table, which no core API covers, so
+// $wpdb is queried directly. Reads go through the object cache below and
+// every write invalidates the affected keys.
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+
 class CVC_Jobs_Repository
 {
     private const CACHE_GROUP = 'cvc_jobs';
@@ -125,3 +130,4 @@ class CVC_Jobs_Repository
         wp_cache_delete('active', self::CACHE_GROUP);
     }
 }
+// phpcs:enable

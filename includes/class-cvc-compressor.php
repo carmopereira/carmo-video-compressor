@@ -88,6 +88,9 @@ class CVC_Compressor
             return ['percent' => $duration !== null ? 0 : null, 'finished' => false];
         }
 
+        // Only the last 4 KB of the progress file are needed; WP_Filesystem can
+        // only read whole files, which grow with every ffmpeg progress update.
+        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fread, WordPress.WP.AlternativeFunctions.file_system_operations_fclose
         $size = filesize($progress_path);
         $fh   = fopen($progress_path, 'r');
         if ($fh === false) {
@@ -98,6 +101,7 @@ class CVC_Compressor
         fseek($fh, $offset);
         $tail = fread($fh, $size - $offset);
         fclose($fh);
+        // phpcs:enable
 
         preg_match_all('/^out_time_ms=(\d+)$/m', (string) $tail, $time_matches);
         preg_match_all('/^progress=(\w+)$/m', (string) $tail, $progress_matches);

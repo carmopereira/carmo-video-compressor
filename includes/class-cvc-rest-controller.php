@@ -214,6 +214,7 @@ class CVC_Rest_Controller
      */
     private function append_chunk(string $part_path, string $chunk_tmp_path): void
     {
+        // phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_fopen, WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Streamed append, see docblock.
         $out = fopen($part_path, 'ab');
         if ($out === false) {
             throw new \RuntimeException('Não foi possível abrir o ficheiro de destino.');
@@ -229,6 +230,7 @@ class CVC_Rest_Controller
 
         fclose($in);
         fclose($out);
+        // phpcs:enable
     }
 
     /**
@@ -296,7 +298,10 @@ class CVC_Rest_Controller
 
     private function upload_error_response(string $context, \Throwable $e): WP_Error
     {
-        error_log(sprintf('[carmo-video-compressor] %s failed: %s in %s:%d', $context, $e->getMessage(), $e->getFile(), $e->getLine()));
+        if (defined('WP_DEBUG') && WP_DEBUG) {
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Only with WP_DEBUG on, to diagnose failed uploads.
+            error_log(sprintf('[carmo-video-compressor] %s failed: %s in %s:%d', $context, $e->getMessage(), $e->getFile(), $e->getLine()));
+        }
 
         return new WP_Error(
             'cvc_upload_error',
@@ -536,7 +541,8 @@ class CVC_Rest_Controller
         header('Content-Type: video/mp4');
         header('Content-Disposition: attachment; filename="' . $download_name . '"');
         header('Content-Length: ' . filesize($output_path));
-        readfile($output_path);
+        // Streams a potentially multi-GB video; WP_Filesystem::get_contents() would load it all into memory.
+        readfile($output_path); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
         exit;
     }
 
