@@ -6,7 +6,7 @@
  * Version:           1.0.11
  * Requires at least: 6.2
  * Requires PHP:      7.4
- * Author:            João Carmo Pereira
+ * Author:            carmopereira
  * Author URI:        https://profiles.wordpress.org/carmopereira/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
