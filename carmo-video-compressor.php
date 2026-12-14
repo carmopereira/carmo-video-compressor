@@ -7,7 +7,7 @@
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            carmopereira
- * Author URI:        https://profiles.wordpress.org/carmopereira/
+ * Author URI:        https://carmo.pt
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       carmo-video-compressor
